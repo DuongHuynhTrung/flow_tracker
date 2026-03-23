@@ -3,6 +3,8 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { format } from 'date-fns';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { useDailyLog } from '@/hooks/useDailyLog';
 import { PeriodSection } from '@/components/dashboard/PeriodSection';
@@ -12,12 +14,13 @@ import { StreakBanner } from '@/components/dashboard/StreakBanner';
 const PERIODS = ['Morning', 'Afternoon', 'Evening'] as const;
 
 export default function DashboardPage() {
-  const { fetchStreak, fetchBadges, dailyLogs } = useAppStore();
+  const { fetchStreak, fetchBadges, fetchActiveTemplate, activeTemplate, dailyLogs } = useAppStore();
   const { logsByPeriod, completionByPeriod, totalCompletion, isLoading } = useDailyLog();
 
   useEffect(() => {
     fetchStreak();
     fetchBadges();
+    fetchActiveTemplate();
   }, []);
 
   const completed = dailyLogs.filter((l) => l.isCompleted).length;
@@ -35,6 +38,26 @@ export default function DashboardPage() {
         <div>
           <h1 className="text-2xl font-black text-white">Today&apos;s Schedule</h1>
           <p className="text-gray-400 text-sm">{format(new Date(), 'EEEE, MMMM d, yyyy')}</p>
+
+          {/* Active template badge */}
+          {activeTemplate && (
+            <div className="flex items-center gap-2 mt-2">
+              <span className="text-xs text-gray-500">Template:</span>
+              <div className="flex items-center gap-1.5">
+                <div
+                  className="w-2.5 h-2.5 rounded-full"
+                  style={{ backgroundColor: activeTemplate.colorTheme }}
+                />
+                <span className="text-xs font-semibold text-gray-300">{activeTemplate.name}</span>
+              </div>
+              <Link
+                href="/schedule"
+                className="flex items-center gap-0.5 text-xs text-indigo-400 hover:text-indigo-300 transition-colors"
+              >
+                Change <ArrowRight className="w-3 h-3" />
+              </Link>
+            </div>
+          )}
         </div>
         <DayProgress completion={totalCompletion} completed={completed} total={total} />
       </div>

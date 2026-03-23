@@ -31,6 +31,16 @@ export function Navbar() {
                 Dashboard
               </Link>
               <Link
+                href="/schedule"
+                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                  pathname.startsWith('/schedule')
+                    ? 'bg-indigo-500/20 text-indigo-400'
+                    : 'text-gray-400 hover:text-white hover:bg-gray-800'
+                }`}
+              >
+                Schedule
+              </Link>
+              <Link
                 href="/analytics"
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                   pathname === '/analytics'

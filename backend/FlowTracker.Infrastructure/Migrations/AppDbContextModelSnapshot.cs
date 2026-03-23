@@ -83,6 +83,31 @@ namespace FlowTracker.Infrastructure.Migrations
                     b.ToTable("DailyLogs");
                 });
 
+            modelBuilder.Entity("FlowTracker.Domain.Entities.DayTemplateAssignment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<bool>("IsManualOverride")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("TemplateId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Date")
+                        .IsUnique();
+
+                    b.HasIndex("TemplateId");
+
+                    b.ToTable("DayTemplateAssignments");
+                });
+
             modelBuilder.Entity("FlowTracker.Domain.Entities.ScheduleBlock", b =>
                 {
                     b.Property<Guid>("Id")
@@ -100,13 +125,23 @@ namespace FlowTracker.Infrastructure.Migrations
                     b.Property<bool>("IsTemplate")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
                     b.Property<string>("Period")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
                     b.Property<TimeSpan>("StartTime")
                         .HasColumnType("interval");
+
+                    b.Property<Guid?>("TemplateId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -115,7 +150,44 @@ namespace FlowTracker.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("TemplateId");
+
                     b.ToTable("ScheduleBlocks");
+                });
+
+            modelBuilder.Entity("FlowTracker.Domain.Entities.ScheduleTemplate", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ColorTheme")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ScheduleTemplates");
                 });
 
             modelBuilder.Entity("FlowTracker.Domain.Entities.StreakRecord", b =>
@@ -138,6 +210,28 @@ namespace FlowTracker.Infrastructure.Migrations
                     b.ToTable("StreakRecords");
                 });
 
+            modelBuilder.Entity("FlowTracker.Domain.Entities.WeeklyTemplateSchedule", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("DayOfWeek")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("TemplateId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DayOfWeek")
+                        .IsUnique();
+
+                    b.HasIndex("TemplateId");
+
+                    b.ToTable("WeeklyTemplateSchedules");
+                });
+
             modelBuilder.Entity("FlowTracker.Domain.Entities.DailyLog", b =>
                 {
                     b.HasOne("FlowTracker.Domain.Entities.ScheduleBlock", "ScheduleBlock")
@@ -149,9 +243,45 @@ namespace FlowTracker.Infrastructure.Migrations
                     b.Navigation("ScheduleBlock");
                 });
 
+            modelBuilder.Entity("FlowTracker.Domain.Entities.DayTemplateAssignment", b =>
+                {
+                    b.HasOne("FlowTracker.Domain.Entities.ScheduleTemplate", "Template")
+                        .WithMany()
+                        .HasForeignKey("TemplateId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Template");
+                });
+
+            modelBuilder.Entity("FlowTracker.Domain.Entities.ScheduleBlock", b =>
+                {
+                    b.HasOne("FlowTracker.Domain.Entities.ScheduleTemplate", "Template")
+                        .WithMany("Blocks")
+                        .HasForeignKey("TemplateId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("Template");
+                });
+
+            modelBuilder.Entity("FlowTracker.Domain.Entities.WeeklyTemplateSchedule", b =>
+                {
+                    b.HasOne("FlowTracker.Domain.Entities.ScheduleTemplate", "Template")
+                        .WithMany()
+                        .HasForeignKey("TemplateId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Template");
+                });
+
             modelBuilder.Entity("FlowTracker.Domain.Entities.ScheduleBlock", b =>
                 {
                     b.Navigation("DailyLogs");
+                });
+
+            modelBuilder.Entity("FlowTracker.Domain.Entities.ScheduleTemplate", b =>
+                {
+                    b.Navigation("Blocks");
                 });
 #pragma warning restore 612, 618
         }

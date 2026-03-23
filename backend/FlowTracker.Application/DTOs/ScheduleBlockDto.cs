@@ -11,6 +11,9 @@ public class ScheduleBlockDto
     public string EndTime { get; set; } = string.Empty;
     public string Period { get; set; } = string.Empty;
     public bool IsTemplate { get; set; }
+    public int SortOrder { get; set; }
+    public string? Notes { get; set; }
+    public Guid? TemplateId { get; set; }
 }
 
 public class CreateScheduleBlockDto
@@ -38,6 +41,10 @@ public class CreateScheduleBlockDto
     public string Period { get; set; } = string.Empty;
 
     public bool IsTemplate { get; set; }
+    public Guid? TemplateId { get; set; }
+
+    [StringLength(500)]
+    public string? Notes { get; set; }
 }
 
 public class UpdateScheduleBlockDto
@@ -65,4 +72,19 @@ public class UpdateScheduleBlockDto
     public string Period { get; set; } = string.Empty;
 
     public bool IsTemplate { get; set; }
+
+    [StringLength(500)]
+    public string? Notes { get; set; }
+}
+
+public class ReorderBlocksRequest
+{
+    [Required]
+    public List<BlockOrderItem> Items { get; set; } = new();
+}
+
+public class BlockOrderItem
+{
+    public Guid BlockId { get; set; }
+    public int SortOrder { get; set; }
 }

@@ -5,6 +5,8 @@ using FlowTracker.Infrastructure.Data;
 using FlowTracker.Infrastructure.Repositories;
 using FlowTracker.API.Middleware;
 using Microsoft.EntityFrameworkCore;
+// New repositories for dynamic schedule configuration
+// (TemplateRepository, WeeklyScheduleRepository, DayTemplateAssignmentRepository are resolved by DI)
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,13 +24,18 @@ builder.Services.AddScoped<IScheduleBlockRepository, ScheduleBlockRepository>();
 builder.Services.AddScoped<IDailyLogRepository, DailyLogRepository>();
 builder.Services.AddScoped<IStreakRepository, StreakRepository>();
 builder.Services.AddScoped<IBadgeRepository, BadgeRepository>();
+builder.Services.AddScoped<ITemplateRepository, TemplateRepository>();
+builder.Services.AddScoped<IWeeklyScheduleRepository, WeeklyScheduleRepository>();
+builder.Services.AddScoped<IDayTemplateAssignmentRepository, DayTemplateAssignmentRepository>();
 
 // ── Services ──────────────────────────────────────────────────────────────────
+builder.Services.AddScoped<WeeklyScheduleService>();
 builder.Services.AddScoped<ScheduleService>();
 builder.Services.AddScoped<DailyLogService>();
 builder.Services.AddScoped<StreakService>();
 builder.Services.AddScoped<BadgeService>();
 builder.Services.AddScoped<AnalyticsService>();
+builder.Services.AddScoped<TemplateService>();
 
 // ── CORS ──────────────────────────────────────────────────────────────────────
 // Read allowed origins from config; require at least one to be set in non-dev

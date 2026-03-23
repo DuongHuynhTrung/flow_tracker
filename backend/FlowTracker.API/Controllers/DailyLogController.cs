@@ -10,11 +10,13 @@ public class DailyLogController : ControllerBase
 {
     private readonly DailyLogService _dailyLogService;
     private readonly ScheduleService _scheduleService;
+    private readonly WeeklyScheduleService _weeklyService;
 
-    public DailyLogController(DailyLogService dailyLogService, ScheduleService scheduleService)
+    public DailyLogController(DailyLogService dailyLogService, ScheduleService scheduleService, WeeklyScheduleService weeklyService)
     {
         _dailyLogService = dailyLogService;
         _scheduleService = scheduleService;
+        _weeklyService = weeklyService;
     }
 
     [HttpGet]
@@ -65,4 +67,16 @@ public class DailyLogController : ControllerBase
         if (log is null) return NotFound();
         return Ok(log);
     }
+
+    [HttpPut("override-template")]
+    public async Task<IActionResult> OverrideTodayTemplate([FromBody] OverrideTemplateRequest request)
+    {
+        await _weeklyService.OverrideTodayTemplateAsync(request.TemplateId);
+        return Ok(new { message = "Today's template override updated." });
+    }
+}
+
+public class OverrideTemplateRequest
+{
+    public Guid? TemplateId { get; set; }
 }
