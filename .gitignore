@@ -1,0 +1,21 @@
+# Secrets
+.env
+.env.local
+.env.production
+.env.staging
+*.pfx
+*.p12
+
+# Build artifacts
+**/bin/
+**/obj/
+**/.next/
+**/node_modules/
+**/publish/
+
+# IDE
+.idea/
+.vs/
+*.user
+*.suo
+.vscode/settings.json

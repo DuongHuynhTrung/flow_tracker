@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="FlowTracker.API/FlowTracker.API.csproj" />
+  <Project Path="FlowTracker.Application/FlowTracker.Application.csproj" />
+  <Project Path="FlowTracker.Domain/FlowTracker.Domain.csproj" />
+  <Project Path="FlowTracker.Infrastructure/FlowTracker.Infrastructure.csproj" />
+</Solution>

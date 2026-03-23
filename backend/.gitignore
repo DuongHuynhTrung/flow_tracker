@@ -1,0 +1,20 @@
+## Build output
+bin/
+obj/
+publish/
+
+## Secrets — never commit these
+appsettings.Production.json
+appsettings.Staging.json
+*.pfx
+*.p12
+secrets.json
+
+## Rider / VS
+.idea/
+.vs/
+*.user
+*.suo
+
+## dotnet ef migrations temp
+*.bak
